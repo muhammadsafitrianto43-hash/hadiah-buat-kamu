@@ -1,0 +1,245 @@
+04.27 19.45
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun [Naila Ardhya]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        utama: '#EC4899',
+                        muda: '#FCE7F3',
+                        tua: '#9D174D'
+                    },
+                    fontFamily: {
+                        tulisan: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .teks-bayangan {
+                text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            }
+
+            /* Animasi Hati Berdenyut */
+            .denyut {
+                animation: denyut 1.5s ease-in-out infinite alternate;
+            }
+            @keyframes denyut {
+                from { transform: scale(1); }
+                to { transform: scale(1.15); }
+            }
+
+            /* Animasi Hati Terbang */
+            .hati-terbang {
+                position: fixed;
+                font-size: 24px;
+                color: #EC4899;
+                opacity: 0;
+                animation: terbang 6s linear infinite;
+                z-index: 1;
+            }
+            @keyframes terbang {
+                0% { transform: translateY(100vh); opacity: 0; }
+                20% { opacity: 0.6; }
+                100% { transform: translateY(-100px); opacity: 0; }
+            }
+
+            /* Animasi Muncul Perlahan */
+            .muncul {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.8s ease-out;
+            }
+            .muncul.aktif {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Animasi Tulisan Berkedip */
+            .berkedip {
+                animation: berkedip 2s infinite;
+            }
+            @keyframes berkedip {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.7; }
+            }
+
+            /* Latar Belakang */
+            .latar {
+                background: linear-gradient(135deg, #FCE7F3 0%, #FFFFFF 100%);
+            }
+        }
+    </style>
+</head>
+<body class="font-tulisan latar min-h-screen relative overflow-x-hidden">
+
+    <!-- Efek Hati Berterbangan Sepanjang Halaman -->
+    <div id="wadahHati"></div>
+
+    <!-- HALAMAN UTAMA -->
+    <header class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-10 relative z-10">
+        <h1 class="text-[clamp(2rem,6vw,4.5rem)] font-bold text-tua teks-bayangan mb-4 muncul">
+            Selamat Ulang Tahun 
+        </h1>
+        <h2 class="text-[clamp(1.3rem,3.5vw,2.2rem)] text-utama font-semibold mb-6 muncul" style="animation-delay: 0.3s">
+            Untuk [Naila Ardhya]
+        </h2>
+        <p class="text-lg md:text-xl max-w-3xl text-gray-700 mb-8 leading-relaxed muncul" style="animation-delay: 0.6s">
+            Ribuan kilometer memisahkan raga kita, tapi percayalah...<br>
+            Hatiku selalu berada tepat di sampingmu ❤️<br>
+            <span class="font-semibold text-tua berkedip">Jarak Hanya Angka, Cinta Kita Tak Terbatas</span>
+        </p>
+        <div class="flex gap-6 text-4xl text-utama mb-8 muncul" style="animation-delay: 0.9s">
+            <i class="fa fa-heart denyut"></i>
+            <i class="fa fa-plane denyut" style="animation-delay: 0.2s"></i>
+            <i class="fa fa-calendar denyut" style="animation-delay: 0.4s"></i>
+            <i class="fa fa-star denyut" style="animation-delay: 0.6s"></i>
+        </div>
+        <a href="#isi" class="bg-utama hover:bg-tua text-white font-medium py-3 px-8 rounded-full transition-all duration-300 hover:shadow-xl hover:scale-105 muncul" style="animation-delay: 1.2s">
+            Baca Semua Isinya 
+        </a>
+    </header>
+
+    <main id="isi" class="max-w-5xl mx-auto px-6 pb-16 relative z-10">
+
+        <!-- BAGIAN WAKTU KITA -->
+        <section class="mb-16 bg-white rounded-xl shadow-md p-8 hover:shadow-lg transition-shadow muncul">
+            <h3 class="text-2xl md:text-3xl font-bold text-tua text-center mb-8"> Waktu Kita Berbeda, Tapi Tujuan Sama</h3>
+            <div class="grid md:grid-cols-2 gap-6 text-center">
+                <div class="bg-muda p-6 rounded-lg transform transition-transform hover:scale-105 duration-300">
+                    <p class="text-gray-600 mb-2">Waktu di Tempatku</p>
+                    <p class="text-3xl font-bold text-utama" id="waktu_saya"></p>
+                    <p class="text-sm text-gray-500">[Kota Banjarbaru]</p>
+                </div>
+                <div class="bg-muda p-6 rounded-lg transform transition-transform hover:scale-105 duration-300">
+                    <p class="text-gray-600 mb-2">Waktu di Tempatmu</p>
+                    <p class="text-3xl font-bold text-utama" id="waktu_dia"></p>
+                    <p class="text-sm text-gray-500">[Kota Padang]</p>
+                </div>
+            </div>
+            <p class="text-center mt-6 text-gray-700 italic">"Setiap detik yang berlalu, semakin dekat kita untuk bersatu 🤞"</p>
+        </section>
+
+        <!-- BAGIAN KISAH KITA -->
+        <section class="mb-16">
+            <h3 class="text-2xl md:text-3xl font-bold text-tua text-center mb-10 muncul"> Kisah Kita</h3>
+
+            <div class="bg-white rounded-xl shadow-md p-8 mb-8 hover:shadow-lg transition-shadow muncul">
+                <h4 class="text-xl font-semibold text-utama mb-3 flex items-center gap-2">
+                    <i class="fa fa-heartbeat"></i> Awal Mula Kita
+                </h4>
+                <p class="text-gray-700 leading-relaxed">
+                    Kita dipertemukan dengan cara yang tak pernah kita rencanakan sebelumnya. Dari obrolan-obrolan sederhana, aku mulai mengenalmu lebih dekat dan menyadari bahwa kamu adalah orang yang membuat hariku menjadi lebih berwarna. Kesan pertamamu? Kamu orang yang tulus, baik hati, dan selalu tahu cara membuatku tersenyum bahkan di hari-hari terberatku sekalipun.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-8 mb-8 hover:shadow-lg transition-shadow muncul">
+                <h4 class="text-xl font-semibold text-utama mb-3 flex items-center gap-2">
+                    <i class="fa fa-road"></i> Perjalanan LDR Kita
+                </h4>
+                <p class="text-gray-700 leading-relaxed">
+                    Memang tidak mudah menjalani hubungan jarak jauh ini. Ada saat-saat dimana aku sangat merindukanmu dan berharap aku bisa langsung memelukmu erat-erat. Ada juga hari dimana kita sama-sama lelah dengan kesibukan masing-masing. Tapi justru dari semua hal itu, kita belajar arti kepercayaan, kesabaran, dan ketulusan. Jarak ini bukan pemisah, tapi bukti bahwa cinta kita lebih kuat dari apapun.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-lg transition-shadow muncul">
+                <h4 class="text-xl font-semibold text-utama mb-3 flex items-center gap-2">
+                    <i class="fa fa-gift"></i> Kenangan Terindah
+                </h4>
+                <p class="text-gray-700 leading-relaxed">
+                    Semua obrolan kita, semua tawa yang kita bagikan, semua dukungan yang kita berikan satu sama lain, semuanya menjadi kenangan yang tak akan pernah aku lupakan. Bahkan pesan singkatmu di pagi hari saja sudah menjadi penyemangat terbesarku. Kamu telah mengisi ruang kosong dalam hidupku dengan kebahagiaan yang tak ternilai harganya.
+                </p>
+            </div>
+        </section>
+
+        <!-- BAGIAN PESAN KHUSUS -->
+        <section class="mb-16 bg-gradient-to-r from-muda to-pink-100 rounded-xl shadow-lg p-8 md:p-12 muncul">
+            <h3 class="text-2xl md:text-3xl font-bold text-tua text-center mb-8"> Pesan Khusus Untukmu</h3>
+            <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                Hai orang kesayanganku,
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                Di hari spesialmu ini, aku hanya ingin mengucapkan terima kasih. Terima kasih sudah tetap memilihku meskipun aku tidak bisa selalu ada di sampingmu. Terima kasih sudah sabar menunggu saat-saat dimana kita bisa bertemu. Terima kasih sudah menjadi pendengar setia dan penasihat terbaik bagiku.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                Aku tahu kadang aku masih banyak kekurangan dan sering membuatmu kecewa. Tapi percayalah, aku akan terus berusaha menjadi orang yang lebih baik lagi untukmu. Kamu adalah motivasiku dalam segala hal. Saat aku lelah atau putus asa, bayangan senyummu selalu membuatku bangkit kembali.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                Semoga di usiamu yang baru ini, segala doa dan cita-citamu dikabulkan oleh Tuhan. Semoga kamu selalu diberikan kesehatan, kebahagiaan, dan kesuksesan di setiap langkahmu. Dan yang paling aku harapkan, semoga kita selalu diberikan kemudahan untuk segera bersatu dan mengakhiri masa-masa jarak jauh ini.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed font-semibold text-center mt-6">
+                Aku mencintaimu, hari ini, besok, dan selamanya ❤️<br>
+                <span class="text-utama text-xl berkedip">Selamat Ulang Tahun </span>
+            </p>
+        </section>
+
+        <!-- BAGIAN RENCANA MASA DEPAN -->
+        <section class="mb-16 muncul">
+            <h3 class="text-2xl md:text-3xl font-bold text-tua text-center mb-10"> Hal yang Akan Kita Lakukan Nanti</h3>
+            <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-lg transition-shadow">
+                <ul class="space-y-4 text-lg text-gray-700">
+                    <li class="flex items-start gap-3 transition-transform hover:translate-x-2 duration-300">
+                        <i class="fa fa-check-circle text-utama text-xl mt-0.5 denyut"></i>
+                        <span>Berjalan berpegangan tangan sepuasnya tanpa ada batasan jarak</span>
+                    </li>
+                    <li class="flex items-start gap-3 transition-transform hover:translate-x-2 duration-300">
+                        <i class="fa fa-check-circle text-utama text-xl mt-0.5 denyut" style="animation-delay: 0.2s"></i>
+                        <span>Makan semua makanan kesukaan kita bersama-sama di satu meja</span>
+                    </li>
+                    <li class="flex items-start gap-3 transition-transform hover:translate-x-2 duration-300">
+                        <i class="fa fa-check-circle text-utama text-xl mt-0.5 denyut" style="animation-delay: 0.4s"></i>
+                        <span>Pergi berlibur ke tempat yang sudah lama kita impikan</span>
+                    </li>
+                    <li class="flex items-start gap-3 transition-transform hover:translate-x-2 duration-300">
+                        <i class="fa fa-check-circle text-utama text-xl mt-0.5 denyut" style="animation-delay: 0.6s"></i>
+                        <span>Menonton matahari terbit dan terbenam sambil berdampingan</span>
+                    </li>
+                    <li class="flex items-start gap-3 transition-transform hover:translate-x-2 duration-300">
+                        <i class="fa fa-check-circle text-utama text-xl mt-0.5 denyut" style="animation-delay: 0.8s"></i>
+                        <span>Tidur dan bangun di waktu yang sama dalam satu tempat</span>
+                    </li>
+                    <li class="flex items-start gap-3 transition-transform hover:translate-x-2 duration-300">
+                        <i class="fa fa-check-circle text-utama text-xl mt-0.5 denyut" style="animation-delay: 1s"></i>
+                        <span>Melakukan semua hal kecil indah yang hanya kita yang mengerti maknanya</span>
+                    </li>
+                </ul>
+                <p class="text-center mt-8 text-xl font-semibold text-tua">"Ini semua pasti akan terjadi, karena kita sudah berjanji 🤍"</p>
+            </div>
+        </section>
+
+        <!-- BAGIAN LAGU -->
+        <section class="text-center muncul">
+            <h3 class="text-2xl font-bold text-tua mb-6"> Lagu Kita</h3>
+            <p class="text-gray-700 mb-4">Lagu ini selalu mengingatkanku padamu, pada kita, dan pada cinta yang kita bangun bersama</p>
+            <iframe style="border-radius:12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s hover:scale-[1.01]" src="https://open.spotify.com/embed/track/3Zfft0B5W9g7d9qQH7z6Lb?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </section>
+
+    </main>
+
+    <footer class="bg-tua text-white py-8 text-center px-6 relative z-10">
+        <p class="text-xl mb-3">Dibuat dengan sepenuh hati ❤️</p>
+        <p class="text-sm opacity-80">Untuk kamu yang paling aku cintai, selamat ulang tahun sekali lagi </p>
+    </footer>
+
+    <script>
+        // Fungsi membuat hati yang berterbangan
+        function buatHati() {
+            const hati = document.createElement('i');
+            hati.className = 'fa fa-heart hati-terbang';
+            hati.style.left = Math.random() * 100 + '%';
+            hati.style.animationDelay = Math.random() * 5 + 's';
+            hati.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.getElementById('wadahHati').appendChild(hati);
+
+            setTimeout(()
+
